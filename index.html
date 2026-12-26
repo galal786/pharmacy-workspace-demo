@@ -1,387 +1,856 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pharmacy Workspace | Demo</title><style>*{box-sizing:border-box} :root{font-family:Tahoma,Arial,sans-serif;color:#19333c;background:#eef4f4;--ink:#17333c;--muted:#5d747a;--accent:#087f79;--line:#dbe6e5;--paper:#fff;--soft:#e3f4f0}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#d5ebe7 0,transparent 38%),#eef4f4}button,input,select{font:inherit}button,select{cursor:pointer}button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:white;font-weight:bold}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #52b9ad;outline-offset:2px}.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}.side{background:#10373e;color:#e7f4f1;padding:26px 18px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:18px;line-height:1.45}.logo{width:45px;height:45px;flex:none}.side small{color:#a9c6c6;font-size:11px}.nav{display:grid;gap:7px}.nav button{display:flex;align-items:center;gap:11px;background:transparent;text-align:start;color:#c6dedc;font-size:14px;padding:13px 12px}.nav button.active{background:#25565a;color:white;box-shadow:inset 0 0 0 1px #477478}.symbol{font-size:20px;width:25px;text-align:center}.sidefoot{margin-top:auto;border-top:1px solid #386069;padding-top:16px;color:#b8d3d1;font-size:12px;line-height:1.7}.main{min-width:0;padding:26px clamp(16px,3vw,44px) 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:26px}.toolbar,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:7px;border-radius:99px;background:#d9f2e9;color:#17634f;padding:7px 12px;font-size:12px;font-weight:bold}.dot{width:8px;height:8px;background:#269c74;border-radius:50%}.secondary,select,input{background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.secondary{font-weight:bold}.hero{background:linear-gradient(120deg,#12474c,#087f79);color:white;position:relative;overflow:hidden;border-radius:22px;padding:30px;margin-bottom:20px;min-height:150px}.hero:after{content:'✚';position:absolute;inset-inline-end:25px;top:-36px;font-size:190px;line-height:1;color:#ffffff13;transform:rotate(-15deg);pointer-events:none}.hero h1{margin:6px 0 10px;font-size:clamp(25px,3vw,38px)}.hero p{margin:0;color:#c9e8e3;line-height:1.7}.eyebrow{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#b4e2da}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 20px #174f4c08}.card{padding:18px;min-width:0}.card .symbol{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--soft);border-radius:11px;color:var(--accent);margin-bottom:12px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.number{font-size:clamp(22px,2.4vw,34px);font-weight:bold;margin:4px 0;color:var(--ink);direction:ltr;text-align:start;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.panel{padding:20px;margin-bottom:16px;min-width:0}.panel h2,.heading{margin:0 0 12px;font-size:21px}.heading{font-size:29px}.panel h3{margin:0 0 10px;font-size:16px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:start;font-size:13px;white-space:nowrap}th,td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:start}th{color:var(--muted);font-size:12px;background:#f5f8f8}td strong{display:block}td small{display:block;color:var(--muted);margin-top:4px}.pill{background:var(--soft);color:#126a5e;border-radius:20px;padding:5px 9px;font-size:11px;display:inline-block}.warn{background:#fff0d4;color:#875a14}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.filters input{flex:1;min-width:180px}.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}.chart{height:150px;display:flex;align-items:end;gap:5px;border-bottom:1px solid var(--line);padding:12px 0}.bar{flex:1;background:linear-gradient(#33a99b,#087f79);border-radius:5px 5px 0 0;min-width:4px}.notice{background:#e5f3f0;border-radius:12px;padding:12px 14px;color:#23665d;font-size:13px;line-height:1.7;margin-bottom:15px}.layout2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.stack{display:grid;gap:10px}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.chat{min-height:220px;max-height:420px;overflow:auto;display:grid;align-content:start;gap:10px;margin-bottom:14px}.bubble{padding:12px 15px;border-radius:14px;background:#e3f3ef;line-height:1.7;white-space:pre-wrap;max-width:90%}.bubble.user{background:#e9edf2;justify-self:end}.empty{padding:22px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--ink);width:min(440px,90vw)}dialog::backdrop{background:#102d3480}.actions{display:flex;gap:8px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;inset-inline-end:20px;background:#10373e;color:white;padding:13px 20px;border-radius:12px;z-index:5;box-shadow:0 4px 20px #0003}.navmobile{display:none}@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.grid,.layout2{grid-template-columns:1fr}}@media(max-width:720px){.shell{display:block}.side{position:static;height:auto;padding:14px;gap:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.sidefoot{display:none}.main{padding:15px}.hero{padding:20px}.top{margin-bottom:15px}.brand .logo{width:35px;height:35px}.panel{padding:14px}.card{padding:12px}}
-</style></head>
-<body><div id="app"></div><dialog id="detail"></dialog><script>// Illustrative catalog only. Names are for interface demonstrations.
-// Prices, stock, batches and dates are fictional. Do not use for dispensing.
-const catalogRows = `
-Paracetamol|باراسيتامول|500 mg|tablet|Pain relief
-Paracetamol|باراسيتامول|120 mg/5 mL|syrup|Pain relief
-Ibuprofen|إيبوبروفين|200 mg|tablet|Pain relief
-Ibuprofen|إيبوبروفين|400 mg|tablet|Pain relief
-Ibuprofen|إيبوبروفين|100 mg/5 mL|syrup|Pain relief
-Diclofenac sodium|ديكلوفيناك صوديوم|50 mg|tablet|Pain relief
-Diclofenac sodium|ديكلوفيناك صوديوم|1%|gel|Pain relief
-Naproxen|نابروكسين|250 mg|tablet|Pain relief
-Naproxen|نابروكسين|500 mg|tablet|Pain relief
-Ketoprofen|كيتوبروفين|100 mg|capsule|Pain relief
-Ketorolac|كيتورولاك|10 mg|tablet|Pain relief
-Celecoxib|سيليكوكسيب|200 mg|capsule|Pain relief
-Meloxicam|ميلوكسيكام|7.5 mg|tablet|Pain relief
-Piroxicam|بيروكسيكام|20 mg|capsule|Pain relief
-Diclofenac potassium|ديكلوفيناك بوتاسيوم|50 mg|tablet|Pain relief
-Amoxicillin|أموكسيسيلين|500 mg|capsule|Antibiotics
-Amoxicillin|أموكسيسيلين|250 mg/5 mL|syrup|Antibiotics
-Amoxicillin + clavulanate|أموكسيسيلين + كلافولانات|625 mg|tablet|Antibiotics
-Amoxicillin + clavulanate|أموكسيسيلين + كلافولانات|1 g|tablet|Antibiotics
-Azithromycin|أزيثروميسين|500 mg|tablet|Antibiotics
-Azithromycin|أزيثروميسين|200 mg/5 mL|syrup|Antibiotics
-Clarithromycin|كلاريثروميسين|500 mg|tablet|Antibiotics
-Cefixime|سيفيكسيم|400 mg|capsule|Antibiotics
-Cefuroxime|سيفوروكسيم|500 mg|tablet|Antibiotics
-Cefalexin|سيفالكسين|500 mg|capsule|Antibiotics
-Ceftriaxone|سيفترياكسون|1 g|vial|Antibiotics
-Doxycycline|دوكسيسيكلين|100 mg|capsule|Antibiotics
-Metronidazole|ميترونيدازول|500 mg|tablet|Antibiotics
-Ciprofloxacin|سيبروفلوكساسين|500 mg|tablet|Antibiotics
-Clindamycin|كليندامايسين|300 mg|capsule|Antibiotics
-Nitrofurantoin|نيتروفورانتوين|100 mg|capsule|Antibiotics
-Cetirizine|سيتريزين|10 mg|tablet|Allergy
-Cetirizine|سيتريزين|5 mg/5 mL|syrup|Allergy
-Loratadine|لوراتادين|10 mg|tablet|Allergy
-Loratadine|لوراتادين|5 mg/5 mL|syrup|Allergy
-Fexofenadine|فيكسوفينادين|120 mg|tablet|Allergy
-Fexofenadine|فيكسوفينادين|180 mg|tablet|Allergy
-Desloratadine|ديسلوراتادين|5 mg|tablet|Allergy
-Levocetirizine|ليفوسيتريزين|5 mg|tablet|Allergy
-Montelukast|مونتيلوكاست|10 mg|tablet|Allergy
-Fluticasone nasal|فلوتيكازون أنفي|50 mcg|spray|Respiratory
-Mometasone nasal|موميتازون أنفي|50 mcg|spray|Respiratory
-Salbutamol|سالبوتامول|100 mcg|inhaler|Respiratory
-Budesonide|بوديزونيد|200 mcg|inhaler|Respiratory
-Budesonide + formoterol|بوديزونيد + فورموتيرول|160/4.5 mcg|inhaler|Respiratory
-Ipratropium|إبراتروبيوم|0.02%|solution|Respiratory
-Ambroxol|أمبروكسول|30 mg|tablet|Respiratory
-Ambroxol|أمبروكسول|15 mg/5 mL|syrup|Respiratory
-Acetylcysteine|أسيتيل سيستايين|600 mg|sachet|Respiratory
-Bromhexine|برومهيكسين|4 mg/5 mL|syrup|Respiratory
-Guaifenesin|غوايفينيسين|100 mg/5 mL|syrup|Respiratory
-Omeprazole|أوميبرازول|20 mg|capsule|Digestive
-Omeprazole|أوميبرازول|40 mg|capsule|Digestive
-Pantoprazole|بانتوبرازول|20 mg|tablet|Digestive
-Pantoprazole|بانتوبرازول|40 mg|tablet|Digestive
-Esomeprazole|إيزوميبرازول|20 mg|capsule|Digestive
-Esomeprazole|إيزوميبرازول|40 mg|capsule|Digestive
-Lansoprazole|لانسوبرازول|30 mg|capsule|Digestive
-Famotidine|فاموتيدين|20 mg|tablet|Digestive
-Famotidine|فاموتيدين|40 mg|tablet|Digestive
-Domperidone|دومبيريدون|10 mg|tablet|Digestive
-Ondansetron|أوندانسيترون|4 mg|tablet|Digestive
-Lactulose|لاكتولوز|667 mg/mL|syrup|Digestive
-Bisacodyl|بيساكوديل|5 mg|tablet|Digestive
-Simethicone|سيميثيكون|80 mg|tablet|Digestive
-Oral rehydration salts|أملاح الإماهة الفموية|standard pack|sachet|Digestive
-Metformin|ميتفورمين|500 mg|tablet|Diabetes
-Metformin|ميتفورمين|1000 mg|tablet|Diabetes
-Sitagliptin|سيتاجليبتين|100 mg|tablet|Diabetes
-Linagliptin|ليناجليبتين|5 mg|tablet|Diabetes
-Empagliflozin|إمباجليفلوزين|10 mg|tablet|Diabetes
-Dapagliflozin|داباجليفلوزين|10 mg|tablet|Diabetes
-Gliclazide|جليكلازيد|30 mg|tablet|Diabetes
-Glimepiride|جليميبرايد|2 mg|tablet|Diabetes
-Amlodipine|أملوديبين|5 mg|tablet|Cardiovascular
-Amlodipine|أملوديبين|10 mg|tablet|Cardiovascular
-Losartan|لوسارتان|50 mg|tablet|Cardiovascular
-Valsartan|فالسارتان|80 mg|tablet|Cardiovascular
-Enalapril|إنالابريل|10 mg|tablet|Cardiovascular
-Lisinopril|ليزينوبريل|10 mg|tablet|Cardiovascular
-Bisoprolol|بيسوبرولول|5 mg|tablet|Cardiovascular
-Carvedilol|كارفيديلول|12.5 mg|tablet|Cardiovascular
-Atorvastatin|أتورفاستاتين|20 mg|tablet|Cardiovascular
-Atorvastatin|أتورفاستاتين|40 mg|tablet|Cardiovascular
-Rosuvastatin|روسوفاستاتين|10 mg|tablet|Cardiovascular
-Simvastatin|سيمفاستاتين|20 mg|tablet|Cardiovascular
-Furosemide|فوروسيميد|40 mg|tablet|Cardiovascular
-Hydrochlorothiazide|هيدروكلوروثيازيد|25 mg|tablet|Cardiovascular
-Vitamin C|فيتامين سي|500 mg|tablet|Vitamins
-Vitamin C|فيتامين سي|1000 mg|tablet|Vitamins
-Vitamin D3|فيتامين د٣|1000 IU|capsule|Vitamins
-Vitamin D3|فيتامين د٣|5000 IU|capsule|Vitamins
-Vitamin B12|فيتامين ب١٢|1000 mcg|tablet|Vitamins
-Folic acid|حمض الفوليك|5 mg|tablet|Vitamins
-Ferrous sulfate|كبريتات الحديدوز|200 mg|tablet|Vitamins
-Magnesium citrate|سترات المغنيسيوم|200 mg|capsule|Vitamins
-Calcium carbonate|كربونات الكالسيوم|500 mg|tablet|Vitamins
-Zinc sulfate|كبريتات الزنك|20 mg|tablet|Vitamins
-Omega 3|أوميجا ٣|1000 mg|capsule|Vitamins
-Clotrimazole|كلوتريمازول|1%|cream|Skin care
-Miconazole|ميكونازول|2%|cream|Skin care
-Terbinafine|تيربينافين|1%|cream|Skin care
-Ketoconazole|كيتوكونازول|2%|shampoo|Skin care
-Hydrocortisone|هيدروكورتيزون|1%|cream|Skin care
-Mupirocin|ميوبيروسين|2%|ointment|Skin care
-Fusidic acid|حمض الفيوسيديك|2%|cream|Skin care
-Adapalene|أدابالين|0.1%|gel|Skin care
-Benzoyl peroxide|بنزويل بيروكسيد|5%|gel|Skin care
-Dexpanthenol|ديكسبانثينول|5%|cream|Skin care
-Zinc oxide|أكسيد الزنك|10%|ointment|Skin care
-Urea|يوريا|10%|cream|Skin care
-Clotrimazole|كلوتريمازول|100 mg|tablet|Skin care
-Artificial tears|دموع صناعية|10 mL|drops|Eye care
-Sodium hyaluronate|هيالورونات الصوديوم|0.1%|drops|Eye care
-Olopatadine|أولوباتادين|0.1%|drops|Eye care
-Tobramycin|توبراميسين|0.3%|drops|Eye care
-Carboxymethylcellulose|كربوكسي ميثيل سيليلوز|0.5%|drops|Eye care
-Levothyroxine|ليفوثيروكسين|50 mcg|tablet|Endocrine
-Levothyroxine|ليفوثيروكسين|100 mcg|tablet|Endocrine
-Propylthiouracil|بروبيل ثيوراسيل|50 mg|tablet|Endocrine
-Alendronate|أليندرونات|70 mg|tablet|Bone care
-Alfacalcidol|ألفاكالسيدول|0.25 mcg|capsule|Bone care
-Alendronate|أليندرونات|10 mg|tablet|Bone care
-Betahistine|بيتاهيستين|16 mg|tablet|Neurology
-Gabapentin|جابابنتين|300 mg|capsule|Neurology
-Pregabalin|بريجابالين|75 mg|capsule|Neurology
-Carbamazepine|كاربامازيبين|200 mg|tablet|Neurology
-Sertraline|سيرترالين|50 mg|tablet|Neurology
-Fluoxetine|فلوكسيتين|20 mg|capsule|Neurology
-Levetiracetam|ليفيتيراسيتام|500 mg|tablet|Neurology
-Aciclovir|أسيكلوفير|400 mg|tablet|Antivirals
-Aciclovir|أسيكلوفير|5%|cream|Antivirals
-Valaciclovir|فالاسيكلوفير|500 mg|tablet|Antivirals
-Oseltamivir|أوسيلتاميفير|75 mg|capsule|Antivirals
-Fluconazole|فلوكونازول|150 mg|capsule|Antifungals
-Itraconazole|إيتراكونازول|100 mg|capsule|Antifungals
-Nystatin|نيستاتين|100000 IU/mL|suspension|Antifungals
-Terbinafine|تيربينافين|250 mg|tablet|Antifungals
-Normal saline|محلول ملحي|0.9% 100 mL|solution|Medical supplies
-Normal saline|محلول ملحي|0.9% 500 mL|solution|Medical supplies
-Glucose solution|محلول جلوكوز|5% 500 mL|solution|Medical supplies
-Sterile gauze|شاش معقم|10 x 10 cm|pack|Medical supplies
-Medical tape|لاصق طبي|2.5 cm|pack|Medical supplies
-Cotton roll|قطن طبي|100 g|pack|Medical supplies
-Disposable gloves|قفازات طبية|100 pieces|box|Medical supplies
-Surgical masks|كمامات جراحية|50 pieces|box|Medical supplies
-Alcohol wipes|مسحات كحولية|100 pieces|box|Medical supplies
-Wound dressing|ضمادات جروح|10 pieces|pack|Medical supplies
-Blood glucose strips|شرائط قياس السكر|50 pieces|box|Devices
-Lancets|إبر وخز|100 pieces|box|Devices
-Digital thermometer|ترمومتر رقمي|1 unit|device|Devices
-Blood pressure monitor|جهاز قياس الضغط|1 unit|device|Devices
-Nebulizer kit|طقم جلسات استنشاق|1 unit|device|Devices
-Syringe|سرنجة|5 mL|pack|Medical supplies
-Syringe|سرنجة|10 mL|pack|Medical supplies
-Petroleum jelly|فازلين طبي|50 g|ointment|Skin care
-Sunscreen|واقي شمس|SPF 50|cream|Skin care
-Moisturizing lotion|لوشن مرطب|200 mL|lotion|Skin care
-Baby barrier cream|كريم حاجز للأطفال|50 g|cream|Skin care
-Insulin pen needles|إبر قلم الإنسولين|100 pieces|box|Devices
-Compression bandage|رباط ضاغط|10 cm|pack|Medical supplies
-Acetylsalicylic acid|حمض أسيتيل الساليسيليك|100 mg|tablet|Cardiovascular
-Clopidogrel|كلوبيدوجريل|75 mg|tablet|Cardiovascular
-Enoxaparin|إنوكسابارين|40 mg/0.4 mL|syringe|Cardiovascular
-Apixaban|أبيكسابان|5 mg|tablet|Cardiovascular
-Rivaroxaban|ريفاروكسابان|20 mg|tablet|Cardiovascular
-Telmisartan|تلميسارتان|40 mg|tablet|Cardiovascular
-Olmesartan|أولميسارتان|20 mg|tablet|Cardiovascular
-Indapamide|إنداباميد|1.5 mg|tablet|Cardiovascular
-Spironolactone|سبيرونولاكتون|25 mg|tablet|Cardiovascular
-Nebivolol|نيبيفولول|5 mg|tablet|Cardiovascular
-Diltiazem|ديلتيازيم|60 mg|tablet|Cardiovascular
-Ezetimibe|إيزيتيميب|10 mg|tablet|Cardiovascular
-Pravastatin|برافاستاتين|20 mg|tablet|Cardiovascular
-Ramipril|راميبريل|5 mg|capsule|Cardiovascular
-Torsemide|توراسيميد|10 mg|tablet|Cardiovascular
-Metoprolol|ميتوبرولول|50 mg|tablet|Cardiovascular
-Insulin glargine|إنسولين جلارجين|100 units/mL|pen|Diabetes
-Acarbose|أكاربوز|50 mg|tablet|Diabetes
-Pioglitazone|بيوجليتازون|15 mg|tablet|Diabetes
-Vildagliptin|فيلداجليبتين|50 mg|tablet|Diabetes
-Saxagliptin|ساكساجليبتين|5 mg|tablet|Diabetes
-Glibenclamide|جليبينكلاميد|5 mg|tablet|Diabetes
-Methimazole|ميثيمازول|5 mg|tablet|Endocrine
-Carbimazole|كاربميزول|5 mg|tablet|Endocrine
-Hydrocortisone|هيدروكورتيزون|10 mg|tablet|Endocrine
-Prednisolone|بريدنيزولون|5 mg|tablet|Endocrine
-Prednisolone|بريدنيزولون|15 mg/5 mL|syrup|Endocrine
-Dexamethasone|ديكساميثازون|0.5 mg|tablet|Endocrine
-Penicillin V|بنسلين في|250 mg|tablet|Antibiotics
-Flucloxacillin|فلوكلوكساسيلين|500 mg|capsule|Antibiotics
-Cefpodoxime|سيفبودوكسيم|200 mg|tablet|Antibiotics
-Cefazolin|سيفازولين|1 g|vial|Antibiotics
-Cefotaxime|سيفوتاكسيم|1 g|vial|Antibiotics
-Levofloxacin|ليفوفلوكساسين|500 mg|tablet|Antibiotics
-Moxifloxacin|موكسيفلوكساسين|400 mg|tablet|Antibiotics
-Trimethoprim + sulfamethoxazole|تريميثوبريم + سلفاميثوكسازول|480 mg|tablet|Antibiotics
-Clarithromycin|كلاريثروميسين|125 mg/5 mL|syrup|Antibiotics
-Cefixime|سيفيكسيم|100 mg/5 mL|suspension|Antibiotics
-Cefalexin|سيفالكسين|250 mg/5 mL|suspension|Antibiotics
-Amoxicillin + clavulanate|أموكسيسيلين + كلافولانات|457 mg/5 mL|suspension|Antibiotics
-Fosfomycin|فوسفوميسين|3 g|sachet|Antibiotics
-Aztreonam|أزتريونام|1 g|vial|Antibiotics
-Etodolac|إيتودولاك|400 mg|tablet|Pain relief
-Indomethacin|إندوميثاسين|25 mg|capsule|Pain relief
-Nabumetone|نابوميتون|500 mg|tablet|Pain relief
-Piroxicam|بيروكسيكام|0.5%|gel|Pain relief
-Lidocaine|ليدوكايين|2%|gel|Pain relief
-Lidocaine|ليدوكايين|10%|spray|Pain relief
-Fexofenadine|فيكسوفينادين|60 mg|tablet|Allergy
-Bilastine|بيلاستين|20 mg|tablet|Allergy
-Rupatadine|روباتادين|10 mg|tablet|Allergy
-Azelastine|أزيلاستين|0.1%|spray|Allergy
-Fluticasone|فلوتيكازون|125 mcg|inhaler|Respiratory
-Beclometasone|بيكلوميتازون|100 mcg|inhaler|Respiratory
-Tiotropium|تيوتروبيوم|18 mcg|capsule|Respiratory
-Formoterol|فورموتيرول|12 mcg|capsule|Respiratory
-Carbocisteine|كاربوسيستين|250 mg/5 mL|syrup|Respiratory
-Acetylcysteine|أسيتيل سيستايين|200 mg|sachet|Respiratory
-Ambroxol|أمبروكسول|75 mg|capsule|Respiratory
-Rabeprazole|رابيبرازول|20 mg|tablet|Digestive
-Dexlansoprazole|ديكسلانسوبرازول|30 mg|capsule|Digestive
-Itopride|إيتوبرايد|50 mg|tablet|Digestive
-Metoclopramide|ميتوكلوبراميد|10 mg|tablet|Digestive
-Hyoscine butylbromide|هيوسين بيوتيل بروميد|10 mg|tablet|Digestive
-Mebeverine|ميبيفيرين|135 mg|tablet|Digestive
-Mebeverine|ميبيفيرين|200 mg|capsule|Digestive
-Loperamide|لوبيراميد|2 mg|capsule|Digestive
-Macrogol|ماكروجول|13.8 g|sachet|Digestive
-Mesalazine|ميسالازين|500 mg|tablet|Digestive
-Alginic acid + antacid|حمض الألجينيك + مضاد حموضة|200 mL|suspension|Digestive
-Fluconazole|فلوكونازول|50 mg|capsule|Antifungals
-Nystatin|نيستاتين|100000 IU/mL|drops|Antifungals
-Econazole|إيكونازول|1%|cream|Antifungals
-Miconazole|ميكونازول|2%|gel|Antifungals
-Clotrimazole|كلوتريمازول|2%|cream|Antifungals
-Betamethasone|بيتاميثازون|0.05%|cream|Skin care
-Mometasone|موميتازون|0.1%|ointment|Skin care
-Clobetasol|كلوبيتازول|0.05%|cream|Skin care
-Calamine|كالامين|100 mL|lotion|Skin care
-Salicylic acid|حمض الساليسيليك|2%|lotion|Skin care
-Azelaic acid|حمض الأزيليك|20%|cream|Skin care
-Tretinoin|تريتينوين|0.025%|cream|Skin care
-Diclofenac diethylamine|ديكلوفيناك داي إيثيل أمين|1.16%|gel|Skin care
-Chlorhexidine|كلورهكسيدين|0.12%|solution|Medical supplies
-Povidone iodine|بوفيدون يود|10%|solution|Medical supplies
-Hydrogen peroxide|بيروكسيد الهيدروجين|3%|solution|Medical supplies
-Sterile dressing|ضمادة معقمة|5 pieces|pack|Medical supplies
-Elastic bandage|رباط مرن|7.5 cm|pack|Medical supplies
-Alcohol swabs|مسحات كحولية|200 pieces|box|Medical supplies
-Surgical tape|لاصق جراحي|1.25 cm|pack|Medical supplies
-Examination gloves|قفازات فحص|100 pieces|box|Medical supplies
-Syringe|سرنجة|2 mL|pack|Medical supplies
-Syringe|سرنجة|20 mL|pack|Medical supplies
-Sterile water|ماء معقم|10 mL|vial|Medical supplies
-Timolol|تيمولول|0.5%|drops|Eye care
-Moxifloxacin eye drops|موكسيفلوكساسين للعين|0.5%|drops|Eye care
-Ofloxacin eye drops|أوفلوكساسين للعين|0.3%|drops|Eye care
-Ketotifen|كيتوتيفين|0.025%|drops|Eye care
-Hypromellose|هيبروميلوز|0.3%|drops|Eye care
-Sodium cromoglicate|كروموجليكات الصوديوم|2%|drops|Eye care
-Vitamin B complex|فيتامين ب المركب|30 tablets|pack|Vitamins
-Vitamin E|فيتامين هـ|400 IU|capsule|Vitamins
-Ascorbic acid|حمض الأسكوربيك|500 mg|sachet|Vitamins
-Ferrous fumarate|فومارات الحديدوز|200 mg|capsule|Vitamins
-Calcium + vitamin D|كالسيوم + فيتامين د|30 tablets|pack|Vitamins
-Zinc gluconate|جلوكونات الزنك|50 mg|tablet|Vitamins
-Thiamine|ثيامين|100 mg|tablet|Vitamins
-Pyridoxine|بيريدوكسين|50 mg|tablet|Vitamins
-Folic acid|حمض الفوليك|400 mcg|tablet|Vitamins
-Melatonin|ميلاتونين|3 mg|tablet|Vitamins
-Magnesium oxide|أكسيد المغنيسيوم|250 mg|tablet|Vitamins
-Riboflavin|ريبوفلافين|25 mg|tablet|Vitamins
-Venlafaxine|فينلافاكسين|75 mg|capsule|Neurology
-Escitalopram|إسيتالوبرام|10 mg|tablet|Neurology
-Duloxetine|دولوكسيتين|30 mg|capsule|Neurology
-Lamotrigine|لاموتريجين|100 mg|tablet|Neurology
-Topiramate|توبيراميت|50 mg|tablet|Neurology
-Sumatriptan|سوماتريبتان|50 mg|tablet|Neurology
-Rizatriptan|ريزاتريبتان|10 mg|tablet|Neurology
-Donepezil|دونيبيزيل|5 mg|tablet|Neurology
-Memantine|ميمانتين|10 mg|tablet|Neurology
-Propranolol|بروبرانولول|40 mg|tablet|Cardiovascular
-Calcium gluconate|جلوكونات الكالسيوم|10%|vial|Medical supplies
-Saline nasal spray|بخاخ محلول ملحي|30 mL|spray|Respiratory
-Sterile lancets|إبر وخز معقمة|200 pieces|box|Devices
-Digital thermometer|ترمومتر رقمي|1 unit|device|Devices
-`.trim().split('\n').map((line,index)=>{
- const [en,ar,strength,form,category]=line.split('|');
- return {id:index+1,sku:'DEMO-'+String(index+1).padStart(4,'0'),en,ar,strength,form,category,
-  price:Math.round((18+(index*37%215)+((index%4)*.5))*100)/100};
-});
-// Separate pack sizes make the demo inventory resemble a pharmacy catalog.
-// They are fictional SKUs and must never be treated as verified products.
-const demoCatalog=catalogRows.flatMap((item,index)=>{
- const solid=['tablet','capsule'].includes(item.form);
- const packSizes=solid?[10,20,30]:['syrup','cream','ointment','drops','gel','spray','lotion','shampoo','suspension'].includes(item.form)?[1,2]:[1];
- return packSizes.map((size,variant)=>({...item,
-  id:index*3+variant+1,sku:'DEMO-'+String(index*3+variant+1).padStart(4,'0'),
-  pack:solid?size+' units':size===1?'single pack':size+' packs',
-  price:Math.round(item.price*(solid?size/10:size)*100)/100
- }));
-});
+<html lang="ar" dir="rtl" data-theme="ocean" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f6b9a">
+<title>صيدليات العزبي | El Ezaby Pharmacies</title>
+<link rel="icon" href="./elezaby-logo.png">
+<link rel="stylesheet" href="./dashboard.css">
+</head>
+<body><div style="background:#153c43;color:#fff;text-align:center;padding:7px 12px;font:13px Arial,sans-serif;position:relative;z-index:10000">نسخة عرض تجريبية · البيانات محفوظة في متصفحك فقط · Demo data in this browser only · لا تدخل بيانات حقيقية</div>
+<div class="aurora-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden onclick="toggleSidebar(false)"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+    <div class="brand">
+      <div class="brand-logo"><img src="./elezaby-logo.png" alt="El Ezaby Pharmacy"></div>
+      <div class="brand-caption">
+        <strong>صيدليات العزبي</strong>
+        <small>منصة إدارة الصيدليات</small>
+      </div>
+      <button class="sidebar-close icon-btn" type="button" onclick="toggleSidebar(false)" aria-label="إغلاق القائمة">×</button>
+    </div>
 
-const branches=['فرع النيل / Nile','فرع الهرم / Haram','فرع المعادي / Maadi'];
-const pages=[['home','نظرة عامة','Overview','◈'],['stock','الأصناف والمخزون','Inventory','▤'],['pos','نقطة البيع','Point of sale','▣'],['plan','النواقص والتوريد','Replenishment','↻'],['assistant','مساعد الصيدلية','Pharmacy assistant','✦'],['reports','تقارير المبيعات','Sales reports','▥']];
-const state={lang:'ar',page:'home',branch:0,query:'',category:'',pageNo:0,cart:[],sales:[],orders:[],chat:[]};
-const initialStock=branches.map((_,b)=>Object.fromEntries(demoCatalog.map((p,i)=>[p.id, (i*17+b*13)%43<7?0:(i*11+b*7)%38+1])));
-let stock=initialStock.map(x=>({...x}));
-const today=new Date();
-function tr(ar,en){return state.lang==='ar'?ar:en}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})+' EGP'}
-function current(){return demoCatalog.filter(p=>stock[state.branch][p.id]<=5)}
-function expiry(p){return 60+(p.id*19+state.branch*11)%650}
-function expiryDate(p){const d=new Date(today);d.setDate(d.getDate()+expiry(p));return d.toISOString().slice(0,10)}
-function find(id){return demoCatalog.find(p=>p.id===Number(id))}
-function notify(message){let el=document.createElement('div');el.className='toast';el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),2500)}
-function label(p){return '<strong>'+esc(p.ar)+'</strong><small dir="ltr">'+esc(p.en)+' · '+esc(p.strength)+'</small>'}
-function logo(){return '<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#9ee3d2"/><path d="M19 8h10v11h11v10H29v11H19V29H8V19h11z" fill="#12474c"/><path d="M10 34c9 0 17-7 26-20" fill="none" stroke="#9ee3d2" stroke-width="2.5"/></svg>'}
-function render(){
- document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
- document.getElementById('app').innerHTML='<div class="shell"><aside class="side"><div class="brand">'+logo()+'<div>Pharmacy Workspace<br><small>'+tr('منصة إدارة الصيدليات','Pharmacy management')+'</small></div></div><nav class="nav">'+pages.map(([id,a,e,icon])=>'<button data-action="nav" data-id="'+id+'" class="'+(state.page===id?'active':'')+'"><span class="symbol">'+icon+'</span>'+tr(a,e)+'</button>').join('')+'</nav><div class="sidefoot">'+tr('بيئة العرض التجريبية','Demo environment')+'<br>'+tr('جميع الأرصدة والمبيعات افتراضية','All stock and sales are fictional')+'</div></aside><main class="main"><header class="top"><span class="badge"><i class="dot"></i>'+tr('ديمو · بيانات تجريبية','Demo · Sample data')+'</span><div class="toolbar"><select id="branch" aria-label="Branch">'+branches.map((b,i)=>'<option value="'+i+'" '+(state.branch===i?'selected':'')+'>'+esc(b)+'</option>').join('')+'</select><button class="secondary" data-action="lang">'+(state.lang==='ar'?'English':'العربية')+'</button></div></header>'+content()+'</main></div>';
-}
-function card(icon,name,value,sub){return '<div class="card"><span class="symbol">'+icon+'</span><div class="muted">'+name+'</div><div class="number">'+value+'</div><div class="muted">'+sub+'</div></div>'}
-function content(){return ({home:home,stock:inventory,pos:pos,plan:plan,assistant:assistant,reports:reports}[state.page])()}
-function history(){return Array.from({length:14},(_,i)=>({day:i+1,value:950+(i*347+state.branch*219)%1450}))}
-function chart(){let h=history(),max=Math.max(...h.map(x=>x.value));return '<div class="chart" dir="ltr">'+h.map(x=>'<div class="bar" title="'+money(x.value)+'" style="height:'+Math.round(x.value/max*100)+'%"></div>').join('')+'</div>'}
-function home(){
- let low=current(),units=Object.values(stock[state.branch]).reduce((a,b)=>a+b,0),sales=state.sales.filter(s=>s.branch===state.branch);
- return '<section class="hero"><div class="eyebrow">PHARMACY WORKSPACE / OVERVIEW</div><h1>'+tr('إدارة الصيدلية','Pharmacy operations')+'</h1><p>'+tr('نظرة مباشرة على المخزون والمبيعات والنواقص في الفرع المختار.','A live view of inventory, sales and replenishment for the selected demo branch.')+'</p></section><div class="cards">'+card('▤',tr('أصناف الكتالوج','Catalog SKUs'),demoCatalog.length,tr('عبوات تجريبية','Sample pack sizes'))+card('▣',tr('وحدات المخزون','Stock units'),units,tr('في الفرع الحالي','Current branch'))+card('↻',tr('أصناف منخفضة','Low stock'),low.length,tr('رصيد 5 أو أقل','5 units or fewer'))+card('▥',tr('مبيعات الجلسة','Session sales'),money(sales.reduce((a,s)=>a+s.total,0)),tr('عمليات بيع تجريبية','Simulated transactions'))+'</div><div class="grid"><section class="panel"><h2>'+tr('اتجاه المبيعات','Sales trend')+'</h2><div class="muted">'+tr('سجل تجريبي لآخر 14 يومًا','Illustrative 14-day history')+'</div>'+chart()+'</section><section class="panel"><h2>'+tr('أولوية التوريد','Replenishment priority')+'</h2>'+low.slice(0,5).map(p=>'<div class="line"><div>'+label(p)+'</div><span class="pill warn">'+stock[state.branch][p.id]+'</span></div>').join('')+'<div class="actions" style="margin-top:14px"><button data-action="nav" data-id="plan">'+tr('عرض النواقص','View shortages')+'</button></div></section></div>';
-}
-function filtered(){let q=state.query.trim().toLowerCase();return demoCatalog.filter(p=>(!state.category||p.category===state.category)&&(!q||[p.en,p.ar,p.sku,p.strength,p.category].join(' ').toLowerCase().includes(q)))}
-function inventory(){
- let list=filtered(),size=20,pagesCount=Math.max(1,Math.ceil(list.length/size));state.pageNo=Math.min(state.pageNo,pagesCount-1);
- let cats=[...new Set(demoCatalog.map(p=>p.category))].sort();
- return '<h1 class="heading">'+tr('الأصناف والمخزون','Inventory catalog')+'</h1><section class="panel"><div class="muted">'+tr('ابحث بالاسم العربي أو الإنجليزي أو كود الصنف.','Search Arabic or English names or SKU.')+'</div><div class="filters"><input id="search" placeholder="'+tr('اسم الدواء أو الكود','Medicine name or SKU')+'" value="'+esc(state.query)+'"><select id="category"><option value="">'+tr('كل الفئات','All categories')+'</option>'+cats.map(c=>'<option '+(c===state.category?'selected':'')+' value="'+esc(c)+'">'+esc(c)+'</option>').join('')+'</select></div><div id="inventoryResults">'+inventoryResults(list,pagesCount,size)+'</div></section>';
-}
-function inventoryResults(list,count,size){
- let rows=list.slice(state.pageNo*size,(state.pageNo+1)*size);
- return '<div class="muted">'+tr('عدد النتائج','Results')+' '+list.length+'</div><div class="tablewrap"><table><thead><tr><th>'+tr('الصنف','Item')+'</th><th>SKU</th><th>'+tr('العبوة','Pack')+'</th><th>'+tr('الرصيد','Stock')+'</th><th>'+tr('السعر','Price')+'</th><th></th></tr></thead><tbody>'+rows.map(p=>'<tr><td>'+label(p)+'</td><td dir="ltr">'+p.sku+'</td><td>'+esc(p.pack)+'</td><td><span class="pill '+(stock[state.branch][p.id]<=5?'warn':'')+'">'+stock[state.branch][p.id]+'</span></td><td>'+money(p.price)+'</td><td><button class="secondary" data-action="detail" data-id="'+p.id+'">'+tr('تفاصيل','Details')+'</button></td></tr>').join('')+'</tbody></table></div>'+(!rows.length?'<div class="empty">'+tr('لا توجد نتائج','No results')+'</div>':'')+'<div class="pager"><button class="secondary" data-action="prev" '+(state.pageNo===0?'disabled':'')+'>‹</button><span>'+String(state.pageNo+1)+' / '+count+'</span><button class="secondary" data-action="next" '+(state.pageNo>=count-1?'disabled':'')+'>›</button></div>';
-}
-function pos(){
- let q=state.posQuery||'',matches=demoCatalog.filter(p=>[p.en,p.ar,p.sku].join(' ').toLowerCase().includes(q.toLowerCase())).slice(0,8);
- let total=state.cart.reduce((a,x)=>a+find(x.id).price*x.qty,0);
- return '<h1 class="heading">'+tr('نقطة البيع','Point of sale')+'</h1><div class="layout2"><section class="panel"><h2>'+tr('اختيار الصنف','Select an item')+'</h2><div class="filters"><input id="posSearch" value="'+esc(q)+'" placeholder="'+tr('اكتب الاسم أو امسح الكود','Type a name or scan SKU')+'"></div><div id="posResults" class="stack">'+posResults(matches)+'</div></section><section class="panel"><h2>'+tr('فاتورة البيع','Sale receipt')+'</h2>'+state.cart.map(x=>{let p=find(x.id);return '<div class="line"><div>'+label(p)+'<div class="muted">'+x.qty+' × '+money(p.price)+'</div></div><button class="secondary" data-action="remove" data-id="'+p.id+'">−</button></div>'}).join('')+'<div class="number">'+money(total)+'</div><div class="actions"><button data-action="pay" data-id="cash" '+(!state.cart.length?'disabled':'')+'>'+tr('كاش','Cash')+'</button><button data-action="pay" data-id="card" '+(!state.cart.length?'disabled':'')+'>'+tr('فيزا تجريبية','Demo card')+'</button></div></section></div>';
-}
-function posResults(matches){return matches.map(p=>'<div class="line"><div>'+label(p)+'<div class="muted">'+p.sku+' · '+money(p.price)+'</div></div><button data-action="add" data-id="'+p.id+'" '+(!stock[state.branch][p.id]?'disabled':'')+'>+</button></div>').join('')||'<div class="empty">'+tr('لا توجد نتائج','No results')+'</div>'}
-function plan(){return '<h1 class="heading">'+tr('النواقص والتوريد','Replenishment')+'</h1><section class="panel"><h2>'+tr('الأصناف منخفضة الرصيد','Low-stock items')+'</h2><div class="tablewrap"><table><thead><tr><th>'+tr('الصنف','Item')+'</th><th>'+tr('الرصيد','Stock')+'</th><th></th></tr></thead><tbody>'+current().slice(0,30).map(p=>'<tr><td>'+label(p)+'</td><td>'+stock[state.branch][p.id]+'</td><td><button data-action="order" data-id="'+p.id+'">'+tr('طلب 20 وحدة','Order 20')+'</button></td></tr>').join('')+'</tbody></table></div><div class="muted">'+tr('يُعرض أول 30 صنفًا من النواقص.','Showing the first 30 low-stock items.')+'</div></section><section class="panel"><h2>'+tr('طلبات التوريد التجريبية','Demo purchase orders')+'</h2>'+state.orders.filter(o=>o.branch===state.branch).map(o=>'<div class="line"><div>'+label(find(o.id))+'<small>'+o.qty+'</small></div>'+(o.received?'<span class="pill">'+tr('تم الاستلام','Received')+'</span>':'<button data-action="receive" data-id="'+o.number+'">'+tr('استلام','Receive')+'</button>')+'</div>').join('')+(!state.orders.some(o=>o.branch===state.branch)?'<div class="muted">'+tr('لا توجد طلبات بعد','No orders yet')+'</div>':'')+'</section>'}
-function assistant(){return '<h1 class="heading">'+tr('مساعد الصيدلية','Pharmacy assistant')+'</h1><section class="panel"><div class="notice">'+tr('مساعد تجريبي يبحث في كتالوج الديمو وأرصدة الفرع. لا يقدم تشخيصًا أو وصفات.','Demo assistant searches the sample catalog and branch stock. It does not diagnose or prescribe.')+'</div><div class="chat">'+state.chat.map(m=>'<div class="bubble '+(m.user?'user':'')+'">'+esc(m.text)+'</div>').join('')+'</div><form id="chatForm" class="filters"><input name="question" required placeholder="'+tr('اسأل عن اسم دواء أو النواقص','Ask about a medicine or shortages')+'"><button>'+tr('إرسال','Send')+'</button></form></section>'}
-function answer(q){
- if(/نواقص|ناقص|shortage|low stock/i.test(q))return tr('عدد الأصناف منخفضة الرصيد في هذا الفرع ','Low-stock items in this branch: ')+current().length;
- let words=q.toLowerCase(),p=demoCatalog.find(x=>words.includes(x.en.toLowerCase())||words.includes(x.ar.toLowerCase())||words.includes(x.sku.toLowerCase()));
- if(p)return p.ar+' / '+p.en+' · '+p.strength+' · '+p.sku+'\n'+tr('الرصيد المتاح ','Available stock ')+stock[state.branch][p.id];
- return tr('أقدر أبحث عن دواء بالاسم أو الكود، أو أعرض النواقص. اكتب مثلًا Paracetamol أو النواقص.','I can look up a medicine by name or SKU, or report shortages. Try Paracetamol or low stock.');
-}
-function reports(){let sales=state.sales.filter(s=>s.branch===state.branch);return '<h1 class="heading">'+tr('تقارير المبيعات','Sales reports')+'</h1><section class="panel"><h2>'+tr('سجل الجلسة','Session transactions')+'</h2>'+sales.map((s,i)=>'<div class="line"><span>#'+(i+1)+' · '+(s.method==='cash'?tr('كاش','Cash'):tr('بطاقة تجريبية','Demo card'))+'</span><strong>'+money(s.total)+'</strong></div>').join('')+(!sales.length?'<div class="empty">'+tr('نفّذ عملية بيع تجريبية لظهورها هنا.','Complete a demo sale to see it here.')+'</div>':'')+'</section><section class="panel"><h2>'+tr('سجل توضيحي','Illustrative history')+'</h2>'+chart()+'</section>'}
-document.addEventListener('click',e=>{
- let b=e.target.closest('[data-action]');if(!b)return;
- let a=b.dataset.action,id=b.dataset.id,p=find(id);
- if(a==='nav'){state.page=id;state.pageNo=0;render();return}
- if(a==='lang'){state.lang=state.lang==='ar'?'en':'ar';render();return}
- if(a==='prev'||a==='next'){state.pageNo+=a==='next'?1:-1;render();return}
- if(a==='detail'&&p){let d=document.getElementById('detail');d.innerHTML='<h2>'+esc(p.ar)+' / '+esc(p.en)+'</h2><p>'+esc(p.strength)+' · '+esc(p.form)+' · '+esc(p.pack)+'</p><p>'+p.sku+' · '+money(p.price)+'</p><p>'+tr('الرصيد ','Stock ')+stock[state.branch][p.id]+'</p><p>'+tr('صلاحية افتراضية ','Sample expiry ')+expiryDate(p)+'</p><button data-action="close">'+tr('إغلاق','Close')+'</button>';d.showModal();return}
- if(a==='close'){document.getElementById('detail').close();return}
- if(a==='add'&&p){let x=state.cart.find(c=>c.id===p.id);if((x?x.qty:0)>=stock[state.branch][p.id]){notify(tr('الرصيد غير كافٍ','Insufficient stock'));return}if(x)x.qty++;else state.cart.push({id:p.id,qty:1});render();return}
- if(a==='remove'){let x=state.cart.find(c=>c.id===Number(id));if(x&&--x.qty<=0)state.cart=state.cart.filter(c=>c!==x);render();return}
- if(a==='pay'&&state.cart.length){let total=0;for(let x of state.cart){stock[state.branch][x.id]-=x.qty;total+=find(x.id).price*x.qty}state.sales.push({branch:state.branch,total,method:id});state.cart=[];render();notify(tr('تم البيع التجريبي وتحديث الرصيد','Demo sale completed and stock updated'));return}
- if(a==='order'&&p){state.orders.push({number:state.orders.length+1,id:p.id,qty:20,branch:state.branch,received:false});render();notify(tr('تم إنشاء الطلب','Order created'));return}
- if(a==='receive'){let o=state.orders.find(x=>x.number===Number(id)&&x.branch===state.branch);if(o&&!o.received){stock[state.branch][o.id]+=o.qty;o.received=true;render();notify(tr('تم تحديث الرصيد','Stock updated'))}return}
-});
-document.addEventListener('change',e=>{if(e.target.id==='branch'){state.branch=Number(e.target.value);state.cart=[];state.chat=[];render()}if(e.target.id==='category'){state.category=e.target.value;state.pageNo=0;render()}});
-document.addEventListener('input',e=>{
- if(e.target.id==='search'){state.query=e.target.value;state.pageNo=0;let l=filtered();document.getElementById('inventoryResults').innerHTML=inventoryResults(l,Math.max(1,Math.ceil(l.length/20)),20)}
- if(e.target.id==='posSearch'){state.posQuery=e.target.value;let q=state.posQuery.toLowerCase();document.getElementById('posResults').innerHTML=posResults(demoCatalog.filter(p=>[p.en,p.ar,p.sku].join(' ').toLowerCase().includes(q)).slice(0,8))}
-});
-document.addEventListener('submit',e=>{if(e.target.id==='chatForm'){e.preventDefault();let q=new FormData(e.target).get('question').trim();if(q){state.chat.push({user:true,text:q},{user:false,text:answer(q)});render()}}});
-render();
-</script></body>
+    <nav id="nav">
+      <div class="nav-group">القيادة والذكاء</div>
+      <a class="nav" href="#command" data-target="command"><i data-icon="spark"></i><span>مركز الذكاء</span><span class="nav-pill ai-tag">AI</span></a>
+      <a class="nav" href="#overview" data-target="overview"><i data-icon="grid"></i><span>نظرة عامة</span></a>
+
+      <div class="nav-group">التشغيل اليومي</div>
+      <a class="nav pos-nav" href="#pos" data-target="pos"><i data-icon="cash"></i><span>نقطة البيع</span><span class="nav-pill pos-tag">POS</span></a>
+      <a class="nav" href="#inventory" data-target="inventory"><i data-icon="boxes"></i><span>إدارة المخزون</span></a>
+      <a class="nav" href="#network" data-target="network"><i data-icon="network"></i><span>شبكة الأفرع</span></a>
+      <a class="nav" href="#alerts" data-target="alerts"><i data-icon="bell"></i><span>التنبيهات</span><span id="navCount" class="nav-count">0</span></a>
+      <a class="nav" href="#planning" data-target="planning"><i data-icon="chart"></i><span>تخطيط الشراء</span></a>
+      <a class="nav" href="#shortageReports" data-target="shortageReports"><i data-icon="alert"></i><span>بلاغات النواقص</span></a>
+
+      <div class="nav-group">القرارات والمتابعة</div>
+      <a class="nav" href="#decisions" data-target="decisions"><i data-icon="check"></i><span>مركز القرارات</span><span id="proposalCount" class="nav-count">0</span></a>
+      <a class="nav" href="#supplies" data-target="supplies"><i data-icon="truck"></i><span>طلبات التوريد</span></a>
+      <a class="nav" href="#sales" data-target="sales"><i data-icon="receipt"></i><span>المبيعات والمرتجعات</span></a>
+      <a class="nav" href="#shifts" data-target="shifts"><i data-icon="wallet"></i><span>الوردية والدرج</span><span id="shiftBadge" class="nav-pill pos-tag">مفتوحة</span></a>
+      <a class="nav" href="#customers" data-target="customers"><i data-icon="users"></i><span>العملاء والولاء</span></a>
+      <a class="nav" href="#suppliers" data-target="suppliers"><i data-icon="building"></i><span>الموردون والفواتير</span></a>
+      <a class="nav" href="#reports" data-target="reports"><i data-icon="trend"></i><span>تقارير الأداء</span></a>
+      <a class="nav" href="#history" data-target="history"><i data-icon="history"></i><span>سجل الجرد والحركات</span></a>
+      <a class="nav" href="#agentsPanel" data-target="agentsPanel"><i data-icon="bot"></i><span>مساعد الصيدلية</span></a>
+    </nav>
+
+    <div class="side-bottom">
+      <div class="side-actions">
+        <a class="side-action" href="./api/backup" download><i data-icon="download"></i><span>نسخة احتياطية JSON</span></a>
+      </div>
+      <div class="side-divider"></div>
+      <div class="profile">
+        <div class="avatar">م</div>
+        <div><b>مدير الصيدلية</b><small>مساحة الإدارة المحلية · v2</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-start">
+        <button class="icon-btn menu-btn" type="button" onclick="toggleSidebar(true)" aria-label="فتح القائمة"><i data-icon="menu"></i></button>
+        <div class="crumb">
+          <span class="crumb-icon" data-icon="grid"></span>
+          <span class="crumb-root">مساحة العمل</span>
+          <span class="slash">/</span>
+          <b id="crumbName">مركز الذكاء</b>
+        </div>
+      </div>
+
+      <div class="topmeta">
+        <button class="secondary calculator-open" type="button" onclick="openCalculator()">الآلة الحاسبة</button>
+        <button class="cmdk-trigger" type="button" onclick="openPalette()" title="بحث سريع وأوامر (Ctrl+K)">
+          <i data-icon="search"></i>
+          <span>بحث سريع…</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <select id="branchSelect" aria-label="نطاق العرض" onchange="selectBranch(this.value)">
+          <option value="">كل الأفرع</option>
+        </select>
+
+        <label class="theme-control" for="themeSelect" title="لون الواجهة">
+          <span class="theme-preview" aria-hidden="true"></span>
+          <select id="themeSelect" aria-label="لون الواجهة">
+            <option value="ocean">أزرق</option>
+            <option value="mint">زمردي</option>
+            <option value="violet">بنفسجي</option>
+            <option value="rose">وردي</option>
+            <option value="amber">ذهبي</option>
+            <option value="slate">رمادي</option>
+          </select>
+        </label>
+
+        <button class="icon-btn" id="modeToggle" type="button" onclick="toggleColorMode()" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي"><i data-icon="moon"></i></button>
+
+        <select id="languageSelect" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">EN</option>
+        </select>
+
+        <span class="online" title="حالة الاتصال بالخادم المحلي"><span class="dot"></span> متصل</span>
+        <span id="liveClock" class="live-clock" aria-label="الوقت الحالي"></span>
+        <span id="today" class="today-label"></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- AI COMMAND CENTER -->
+      <section id="command" class="command-page">
+        <div class="page-head">
+          <div>
+            <div class="kicker">مساحة القيادة الذكية</div>
+            <h1>مركز الذكاء</h1>
+            <p>راقب مؤشرات الفروع، راجع التنبيهات الفورية، ووجّه الوكلاء من مكان واحد.</p>
+          </div>
+          <div class="head-actions">
+            <span class="live-pill"><span class="dot"></span> الوكلاء متصلون</span>
+            <button class="secondary" type="button" onclick="review()"><i data-icon="refresh"></i><span>مراجعة شاملة</span></button>
+            <button class="primary" type="button" onclick="goPage('pos')"><i data-icon="cash"></i><span>فتح نقطة البيع</span></button>
+          </div>
+        </div>
+
+        <div id="commandMetrics" class="kpi-grid"></div>
+
+        <div class="command-hero">
+          <div class="command-copy">
+            <div class="hero-label"><span class="signal"></span> PHARMACY INTELLIGENCE ENGINE</div>
+            <h2>اسأل مساعد الصيدلية أو نفّذ أمرًا تشغيليًا</h2>
+            <p>أوامر جاهزة بالعربية والإنجليزية لمراجعة المخزون، الصلاحية، المبيعات، أو تجهيز قرارات التوريد.</p>
+            <form id="commandForm" class="command-form">
+              <div class="command-input">
+                <input id="commandInput" maxlength="500" required placeholder="مثال: اعرض النواقص في الفرع الرئيسي · أو سجل جرد P001 الفرع الرئيسي كمية 25">
+                <button type="submit"><i data-icon="send"></i><span>إرسال</span></button>
+              </div>
+            </form>
+            <div class="prompt-chips">
+              <button type="button" onclick="quickCommand('اعرض النواقص')">عرض النواقص</button>
+              <button type="button" onclick="quickCommand('اعرض الصلاحية')">قرب انتهاء الصلاحية</button>
+              <button type="button" onclick="quickCommand('راجع المخزون')">مراجعة المخزون</button>
+              <button type="button" onclick="quickCommand('اعرض تقرير المبيعات')">تقرير المبيعات</button>
+              <button type="button" onclick="quickCommand('افتح تخطيط الشراء')">تخطيط الشراء</button>
+            </div>
+            <div id="agentMode" class="agent-mode"></div>
+          </div>
+          <div class="command-art package-scene" aria-hidden="true">
+            <div class="scene-halo"></div>
+            <div class="scene-orbit orbit-one"></div>
+            <div class="scene-orbit orbit-two"></div>
+            <div class="package-shadow"></div>
+            <div class="package-float">
+              <div class="carton">
+                <div class="carton-face carton-front">
+                  <div class="carton-brand"><img src="./elezaby-logo.png" alt=""><span>صيدليات العزبي</span></div>
+                  <div class="carton-band"></div>
+                </div>
+                <div class="carton-face carton-back"></div>
+                <div class="carton-face carton-top"></div>
+                <div class="carton-face carton-bottom"></div>
+                <div class="carton-face carton-left"></div>
+                <div class="carton-face carton-right"><span class="carton-bars"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="commandResult" class="command-result panel" hidden role="status"></div>
+
+        <div class="grid-2">
+          <div class="panel card-tight">
+            <div class="panel-head">
+              <div><div class="kicker">مراقبة المخزون</div><h2>أصناف تحتاج متابعة عاجلة</h2></div>
+              <button class="text-link" type="button" onclick="goPage('alerts')">عرض التنبيهات ←</button>
+            </div>
+            <div id="commandLowStock"></div>
+          </div>
+          <div class="panel card-tight">
+            <div class="panel-head">
+              <div><div class="kicker">أولوية اليوم</div><h2>قرارات تنتظر الاعتماد</h2></div>
+              <button class="text-link" type="button" onclick="goPage('decisions')">مركز القرارات ←</button>
+            </div>
+            <div id="commandDecisions"></div>
+          </div>
+        </div>
+
+        <div class="panel card-tight">
+          <div class="panel-head">
+            <div><div class="kicker">فريق التشغيل الآلي</div><h2>الوكلاء المتخصصون</h2></div>
+            <span class="count-pill">٤ وكلاء</span>
+          </div>
+          <div id="agentRoster" class="agent-roster"></div>
+        </div>
+      </section>
+
+      <!-- POINT OF SALE -->
+      <section id="pos" hidden class="pos-page">
+        <div class="page-head">
+          <div>
+            <div class="kicker">المبيعات المباشرة</div>
+            <h1>نقطة البيع</h1>
+            <p>امسح الباركود أو ابحث بالاسم/الكود/التشغيلة. اختصارات: <kbd>F2</kbd> بحث · <kbd>F4</kbd> كاش/فيزا · <kbd>F9</kbd> إتمام البيع</p>
+          </div>
+          <div class="head-actions">
+            <button class="secondary" type="button" onclick="openCustomerDisplay()" title="شاشة عرض الفاتورة للعميل"><i data-icon="monitor"></i><span>شاشة العميل</span></button>
+            <button class="secondary" type="button" onclick="openRxLabel()"><i data-icon="pill"></i><span>ملصق الجرعة</span></button>
+            <button class="secondary" type="button" onclick="openCamera('pos')"><i data-icon="camera"></i><span>مسح بالكاميرا</span></button>
+            <button class="secondary" type="button" onclick="openShortageReport(posBranch)"><i data-icon="alert"></i><span>بلاغ نقص</span></button>
+            <button class="secondary" type="button" onclick="toggleAudio()" id="beepToggle" title="صوت عند إضافة صنف"><i data-icon="volume"></i><span id="beepLabel">الصوت مفعل</span></button>
+            <div class="pos-status"><span class="dot"></span> الكاشير جاهز</div>
+          </div>
+        </div>
+
+        <div class="pos-layout">
+          <div class="pos-catalog panel">
+            <div class="pos-toolbar">
+              <label class="pos-branch">
+                <span>فرع البيع</span>
+                <select id="posBranch" onchange="changePosBranch(this.value)"></select>
+              </label>
+              <form id="scanForm" class="scan-form">
+                <div class="scan-row">
+                  <i data-icon="barcode" class="scan-ico"></i>
+                  <input id="scanInput" autocomplete="off" placeholder="امسح الباركود أو اكتب الاسم أو رقم التشغيلة…">
+                  <button class="primary" type="submit">إضافة</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="chip-row" id="posCategories"></div>
+
+            <div class="catalog-head">
+              <b>الأصناف المتاحة</b>
+              <span id="posResultsCount"></span>
+            </div>
+            <div id="posResults" class="pos-results"></div>
+          </div>
+
+          <div class="pos-cart panel">
+            <div class="panel-head">
+              <div><div class="kicker">الفاتورة الحالية</div><h2>سلة البيع <span id="cartItemCount" class="count-pill">0</span></h2></div>
+              <div class="actions">
+                <button class="mini" type="button" onclick="holdCurrentCart()" title="تعليق الفاتورة"><i data-icon="pause"></i>تعليق</button>
+                <button class="mini danger-ghost" type="button" onclick="clearCart()">تفريغ</button>
+              </div>
+            </div>
+
+            <div id="heldCartsBar" class="held-bar" hidden></div>
+
+            <div id="safetyBanner" class="safety-banner safe" hidden role="alert"></div>
+
+            <div id="cartLines"></div>
+
+            <div class="cart-extras">
+              <div class="cart-customer-box">
+                <label>ربط عميل (نقاط الولاء + فحص الحساسية)<select id="cartCustomerSelect" onchange="onSelectCartCustomer(this.value)"><option value="">عميل نقدي عادي</option></select></label>
+                <div id="cartCustomerMeta" class="cust-meta" hidden></div>
+              </div>
+              <div class="cart-extra-row">
+                <label><span>نوع الخصم</span><select id="discountMode"><option value="percent">نسبة مئوية (%)</option><option value="amount">مبلغ (ج.م)</option></select></label>
+                <label><span id="discountInputLabel">قيمة الخصم (%)</span><input id="cartDiscount" type="number" min="0" max="100" step="0.01" placeholder="5" value=""></label>
+                <label>
+                  <span>استبدال نقاط (0.5 ج.م/نقطة)</span>
+                  <div class="points-input-wrap">
+                    <input id="cartRedeemPoints" type="number" min="0" step="1" placeholder="0" value="" disabled>
+                    <button id="useMaxPointsBtn" class="mini" type="button" onclick="useMaxRedeemPoints()" disabled>الكل</button>
+                  </div>
+                </label>
+              </div>
+              <div id="pointsDiscountHint" class="points-hint" hidden></div>
+              <div class="cart-extra-row">
+                <label>اسم العميل<input id="cartCustomer" maxlength="100" placeholder="اختياري"></label>
+                <label>ملاحظة / رقم روشتة<input id="cartNote" maxlength="250" placeholder="RX-…"></label>
+              </div>
+            </div>
+
+            <div class="cart-summary">
+              <div class="summary-line"><span>الإجمالي الفرعي</span><span id="cartSubtotal">0.00 ج.م</span></div>
+              <div class="summary-line" id="discountRow" hidden><span>الخصم</span><span id="cartDiscountDisplay" class="bad-text">−0.00 ج.م</span></div>
+              <div class="cart-total"><span>الإجمالي المستحق</span><strong id="cartTotal">0.00 ج.م</strong></div>
+            </div>
+
+            <div class="payment">
+              <div class="pay-options">
+                <button id="cashBtn" class="pay active" type="button" onclick="setPayment('cash')"><i data-icon="cash"></i><span>كاش</span></button>
+                <button id="visaBtn" class="pay" type="button" onclick="setPayment('visa')"><i data-icon="card"></i><span>فيزا / بطاقة</span></button>
+              </div>
+              <div id="tenderWrap">
+                <label id="tenderField"><span>المبلغ المستلم</span><input id="tender" type="number" min="0" step="0.01" placeholder="المبلغ النقدي"></label>
+                <div class="quick-cash">
+                  <button type="button" onclick="setQuickTender('exact')">بالظبط</button>
+                  <button type="button" onclick="setQuickTender(50)">50</button>
+                  <button type="button" onclick="setQuickTender(100)">100</button>
+                  <button type="button" onclick="setQuickTender(200)">200</button>
+                  <button type="button" onclick="setQuickTender(500)">500</button>
+                </div>
+              </div>
+              <div id="changeLabel" class="change-banner" hidden></div>
+              <small>يُسجل نوع الدفع فقط. تمرير البطاقة يتم عبر جهاز الدفع المستقل.</small>
+              <button id="checkoutBtn" class="checkout" type="button" onclick="checkout()"><i data-icon="check"></i><span>إتمام البيع وتسجيل الفاتورة</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="receiptPanel" class="panel receipt-panel" hidden></div>
+      </section>
+
+      <!-- OVERVIEW -->
+      <section id="overview" hidden class="page">
+        <div class="page-head">
+          <div>
+            <div class="kicker">ملخص تنفيذي</div>
+            <h1>لوحة إدارة الصيدلية</h1>
+            <p id="reviewed">آخر مراجعة · —</p>
+          </div>
+          <div class="head-actions">
+            <button class="secondary" type="button" onclick="openTransfer()"><i data-icon="swap"></i><span>تحويل بين أفرع</span></button>
+            <button class="secondary" type="button" onclick="review()"><i data-icon="refresh"></i><span>مراجعة المخزون</span></button>
+            <button class="primary" type="button" onclick="openProduct()"><i data-icon="plus"></i><span>إضافة صنف</span></button>
+          </div>
+        </div>
+
+        <div id="stats" class="kpi-grid"></div>
+
+        <div class="grid-charts">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">آخر ١٤ يومًا</div><h2>منحنى المبيعات اليومية</h2></div>
+              <span id="chartRevenueTotal" class="count-pill">—</span>
+            </div>
+            <div id="overviewRevenueChart" class="chart-box"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">تحليل المخزون</div><h2>صحة الأصناف والتشغيلات</h2></div>
+              <span class="panel-icon" data-icon="chart"></span>
+            </div>
+            <div id="overviewDonut" class="chart-box donut-box"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">الأكثر مبيعًا</div><h2>أعلى الأصناف إيرادًا (٣٠ يوم)</h2></div>
+              <button class="text-link" type="button" onclick="goPage('reports')">التقارير ←</button>
+            </div>
+            <div id="overviewTopProducts"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">توزيع الأرصدة</div><h2>حالة الأصناف التفصيلية</h2></div>
+              <button class="text-link" type="button" onclick="goPage('inventory')">المخزون ←</button>
+            </div>
+            <div id="distribution"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVENTORY -->
+      <section id="inventory" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">إدارة الأصناف والأسعار</div><h2>المخزون الحالي</h2></div>
+          <div class="actions">
+            <div class="search-wrap"><i data-icon="search"></i><input id="search" placeholder="ابحث بالاسم أو الكود أو الباركود" oninput="renderTable()"></div>
+            <select id="inventoryStatusFilter" onchange="renderTable()" aria-label="تصفية الحالة">
+              <option value="">كل الحالات</option>
+              <option value="low">نواقص فقط</option>
+              <option value="expiry">قرب انتهاء الصلاحية</option>
+              <option value="verified">أدوية موثقة</option>
+              <option value="ok">ضمن الحد</option>
+            </select>
+            <button class="secondary" type="button" onclick="openTransfer()"><i data-icon="swap"></i>تحويل مخزون</button>
+            <a class="btn-link secondary" id="exportInventoryBtn" href="./api/export?type=inventory"><i data-icon="download"></i>CSV</a>
+            <button class="primary" type="button" onclick="openProduct()"><i data-icon="plus"></i>إضافة صنف</button>
+          </div>
+        </div>
+        <div class="chip-row" id="inventoryCategories"></div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>الصنف والفرع</th>
+                <th>التصنيف</th>
+                <th>الكود / الباركود</th>
+                <th>المتاح / الفعلي</th>
+                <th>الحد الأدنى</th>
+                <th>السعر / التكلفة</th>
+                <th>أقرب صلاحية</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- NETWORK -->
+      <section id="network" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">العمليات متعددة الأفرع</div><h2>شبكة الأفرع</h2></div>
+          <div class="actions">
+            <button class="secondary" type="button" onclick="openTransfer()"><i data-icon="swap"></i>تحويل بين أفرع</button>
+            <button class="primary" type="button" onclick="openBranch()"><i data-icon="plus"></i>إضافة فرع</button>
+          </div>
+        </div>
+        <div id="branchCards" class="branch-cards"></div>
+      </section>
+
+      <!-- ALERTS -->
+      <section id="alerts" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">تحتاج متابعة</div><h2>التنبيهات النشطة</h2></div>
+          <button class="secondary" type="button" onclick="review()"><i data-icon="refresh"></i>إعادة الفحص</button>
+        </div>
+        <div class="alert-tabs">
+          <button class="tab active" id="lowTab" type="button" onclick="showAlerts('low')">النواقص <span id="lowTabCount" class="tab-pill">0</span></button>
+          <button class="tab" id="expiryTab" type="button" onclick="showAlerts('expiry')">قرب انتهاء الصلاحية <span id="expiryTabCount" class="tab-pill">0</span></button>
+          <button class="tab" id="expiredTab" type="button" onclick="showAlerts('expired')">تشغيلات منتهية <span id="expiredTabCount" class="tab-pill">0</span></button>
+        </div>
+        <div id="alertList"></div>
+      </section>
+
+      <!-- PLANNING -->
+      <section id="planning" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">التحليل والتوريد</div><h2>تخطيط الشراء والصلاحية</h2></div>
+          <span class="panel-icon" data-icon="chart"></span>
+        </div>
+        <p class="panel-desc">تقدير الطلب من آخر ٢٨ يومًا. عند قلة البيانات يُستخدم الحد الأدنى المسجل. الاقتراحات تُرسل إلى مركز القرارات للاعتماد.</p>
+        <div class="alert-tabs">
+          <button class="tab active" id="forecastTab" type="button" onclick="showPlanning('forecast')">توقع النواقص والطلب</button>
+          <button class="tab" id="riskTab" type="button" onclick="showPlanning('risk')">التشغيلات المعرضة للركود</button>
+        </div>
+        <div id="planningContent"></div>
+      </section>
+
+      <!-- SHORTAGE REPORTS -->
+      <section id="shortageReports" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">متابعة التشغيل</div><h2>بلاغات النواقص</h2></div>
+          <button class="primary" type="button" onclick="openShortageReport()"><i data-icon="plus"></i>تسجيل بلاغ</button>
+        </div>
+        <div id="shortageReportList"></div>
+      </section>
+
+      <!-- INVOICE IMPORT -->
+      <section id="invoiceImport" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">الموردون</div><h2>مسودة فاتورة مورد (OCR)</h2></div>
+          <button class="secondary" type="button" onclick="goPage('suppliers')">العودة للموردين</button>
+        </div>
+        <p class="panel-desc">اختر صورة الفاتورة لقراءتها محليًا (لا تُرسل لخادم خارجي) أو الصق النص. راجع الأكواد والكميات قبل إنشاء اقتراحات الشراء.</p>
+        <div class="import-grid">
+          <label>صورة PNG أو JPEG<input id="invoiceImage" type="file" accept="image/png,image/jpeg"></label>
+          <label>الفرع<select id="invoiceBranch"></select></label>
+        </div>
+        <div class="actions">
+          <button class="secondary" type="button" onclick="readInvoiceImage()"><i data-icon="camera"></i>قراءة الصورة</button>
+        </div>
+        <label>نص الفاتورة<textarea id="invoiceText" rows="5" placeholder="P001 x 10&#10;P002 qty 15"></textarea></label>
+        <div class="actions"><button class="primary" type="button" onclick="parseInvoice()">مراجعة البنود</button></div>
+        <div id="invoiceDraft"></div>
+      </section>
+
+      <!-- DECISIONS -->
+      <section id="decisions" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">اقتراحات الوكلاء</div><h2>مركز القرارات</h2></div>
+          <div class="alert-tabs compact-tabs">
+            <button class="tab active" id="propPendingTab" type="button" onclick="setProposalFilter('pending')">معلقة</button>
+            <button class="tab" id="propAllTab" type="button" onclick="setProposalFilter('all')">الكل</button>
+          </div>
+        </div>
+        <p class="panel-desc">اقتراحات التحويل والشراء بعد حساب النقص والفائض والطلبات المفتوحة. التنفيذ يحتاج اعتماد المدير.</p>
+        <div id="proposals"></div>
+      </section>
+
+      <!-- SUPPLIES -->
+      <section id="supplies" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">المشتريات</div><h2>طلبات التوريد</h2></div>
+          <span class="panel-icon" data-icon="truck"></span>
+        </div>
+        <div id="orders"></div>
+      </section>
+
+      <!-- SALES & RECEIPTS -->
+      <section id="sales" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">حركة المبيعات</div><h2>المبيعات والمرتجعات</h2></div>
+          <div class="actions">
+            <div class="alert-tabs compact-tabs">
+              <button class="tab active" id="salesReceiptsTab" type="button" onclick="setSalesView('receipts')">الفواتير</button>
+              <button class="tab" id="salesLinesTab" type="button" onclick="setSalesView('lines')">بنود البيع</button>
+            </div>
+            <a class="btn-link secondary" id="exportSalesBtn" href="./api/export?type=sales"><i data-icon="download"></i>CSV</a>
+          </div>
+        </div>
+        <div id="saleList"></div>
+      </section>
+
+      <!-- SHIFTS & Z-REPORT -->
+      <section id="shifts" hidden class="page">
+        <div class="page-head">
+          <div>
+            <div class="kicker">مراقبة الكاشير والدرج</div>
+            <h1>الوردية وإغلاق الدرج (Z-Report)</h1>
+            <p>تتبع تلقائي لمبيعات الكاش والفيزا والمرتجعات وحساب العجز أو الزيادة عند تسليم الوردية.</p>
+          </div>
+          <div class="head-actions">
+            <button class="primary" type="button" onclick="openShiftModal()"><i data-icon="plus"></i><span>فتح وردية جديدة</span></button>
+          </div>
+        </div>
+        <div id="activeShiftPanel" class="panel"></div>
+        <div class="panel">
+          <div class="panel-head">
+            <div><div class="kicker">الأرشيف</div><h2>سجل الورديات السابقة</h2></div>
+          </div>
+          <div id="shiftHistory"></div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS & LOYALTY CRM -->
+      <section id="customers" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">ملفات المرضى وبرنامج الولاء</div><h2>العملاء والحساسية الدوائية</h2></div>
+          <div class="actions">
+            <div class="search-wrap"><i data-icon="search"></i><input id="customerSearch" placeholder="ابحث بالاسم أو الهاتف أو الحساسية" oninput="renderCustomers()"></div>
+            <button class="primary" type="button" onclick="openCustomerModal()"><i data-icon="plus"></i>إضافة عميل</button>
+          </div>
+        </div>
+        <div id="customerSummary" class="supplier-summary"></div>
+        <div id="customerCards" class="supplier-cards"></div>
+      </section>
+
+      <!-- SUPPLIERS -->
+      <section id="suppliers" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">حسابات الموردين</div><h2>الموردون والفواتير</h2></div>
+          <div class="actions">
+            <button class="secondary" type="button" onclick="openInvoiceImport()"><i data-icon="camera"></i>قراءة فاتورة بالصورة</button>
+            <a class="btn-link secondary" id="exportInvoicesBtn" href="./api/export?type=invoices"><i data-icon="download"></i>CSV</a>
+            <button class="secondary" type="button" onclick="openSupplier()"><i data-icon="plus"></i>إضافة مورد</button>
+            <button class="primary" type="button" onclick="openInvoice()"><i data-icon="receipt"></i>تسجيل فاتورة</button>
+          </div>
+        </div>
+        <div id="supplierSummary" class="supplier-summary"></div>
+        <div id="supplierCards" class="supplier-cards"></div>
+        <h3 class="sub-heading">الفواتير الآجلة</h3>
+        <div id="invoiceList"></div>
+        <h3 class="sub-heading">آخر التسويات المسجلة</h3>
+        <div id="settlementHistory"></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="reports" hidden class="page">
+        <div class="page-head">
+          <div>
+            <div class="kicker">تحليل الأداء المالي</div>
+            <h1>تقارير الأداء</h1>
+            <p>صافي المبيعات المسجلة بعد استبعاد المرتجعات الكاملة واحتساب الخصومات.</p>
+          </div>
+          <div class="head-actions">
+            <a class="btn-link secondary" id="exportReportsSalesBtn" href="./api/export?type=sales"><i data-icon="download"></i>تصدير المبيعات</a>
+            <a class="btn-link secondary" id="exportReportsInvBtn" href="./api/export?type=inventory"><i data-icon="download"></i>تصدير المخزون</a>
+          </div>
+        </div>
+
+        <div class="grid-charts">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">إيرادات ١٤ يومًا</div><h2>تطور المبيعات والأرباح التقديرية</h2></div>
+            </div>
+            <div id="reportsRevenueChart" class="chart-box"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">طرق الدفع</div><h2>توزيع المدفوعات</h2></div>
+            </div>
+            <div id="paymentDonut" class="chart-box donut-box"></div>
+            <div id="paymentReport" class="payment-summary"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">مقارنة الأفرع</div><h2>إجمالي المبيعات حسب الفرع</h2></div>
+            </div>
+            <div id="salesReport"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">الأصناف الأفضل</div><h2>الأكثر مبيعًا (٣٠ يومًا)</h2></div>
+            </div>
+            <div id="reportsTopProducts"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">أوقات الذروة</div><h2>خريطة الحرارة الزمنية للمبيعات</h2></div>
+            </div>
+            <div id="salesHeatmap" class="chart-box"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="kicker">محاكي السيناريوهات</div><h2>محاكاة زيادة الطلب والرصيد</h2></div>
+              <span id="simBadge" class="count-pill">+20%</span>
+            </div>
+            <label class="sim-slider-wrap">
+              <span>تغير الطلب المتوقع: <b id="simPercentLabel">+20%</b></span>
+              <input id="simSlider" type="range" min="-30" max="100" step="5" value="20" oninput="renderSimulator()">
+            </label>
+            <div id="simulatorResults"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div><div class="kicker">تحليل أسبوعي</div><h2>مقارنة الفروع خلال ٧ أيام</h2></div>
+          </div>
+          <div id="branchInsights" class="grid-insights"></div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section id="history" hidden class="panel">
+        <div class="panel-head">
+          <div><div class="kicker">التتبع والتدقيق</div><h2>سجل الجرد والحركات</h2></div>
+          <div class="actions">
+            <select id="moveFilter" onchange="renderMoves()" aria-label="تصفية نوع الحركة">
+              <option value="">كل الحركات</option>
+              <option value="بيع">بيع</option>
+              <option value="إرجاع بيع">إرجاع بيع</option>
+              <option value="استلام توريد">استلام توريد</option>
+              <option value="تحويل وارد">تحويل وارد</option>
+              <option value="تحويل صادر">تحويل صادر</option>
+              <option value="جرد">جرد</option>
+              <option value="إضافة تشغيلة">إضافة تشغيلة</option>
+            </select>
+            <a class="btn-link secondary" id="exportMovesBtn" href="./api/export?type=movements"><i data-icon="download"></i>CSV</a>
+          </div>
+        </div>
+        <div id="moves"></div>
+      </section>
+
+      <!-- ASSISTANT -->
+      <section id="agentsPanel" hidden class="panel assistant">
+        <div class="panel-head">
+          <div><div class="kicker">المساعدة التشغيلية والطبية</div><h2>مساعد الصيدلية</h2></div>
+          <span class="panel-icon" data-icon="bot"></span>
+        </div>
+        <p id="modelStatus" class="muted" role="status"></p>
+        <div id="agents" class="agents"></div>
+        <div class="voice-panel">
+          <div>
+            <strong>المحادثة الصوتية</strong>
+            <p>تستخدم ميزة الصوت خدمة المتصفح وقد ترسل الصوت إلى مزودها لمعالجته.</p>
+          </div>
+          <div class="actions">
+            <span id="voiceStatus" class="voice-status" role="status" aria-live="polite"></span>
+            <button id="voiceToggle" class="voice-toggle" type="button" aria-pressed="false">بدء المحادثة الصوتية</button>
+          </div>
+        </div>
+        <div class="prompt-chips assistant-chips">
+          <button type="button" onclick="askSample('هل باراسيتامول 500 موجود وما البديل؟')">توافر باراسيتامول والبديل</button>
+          <button type="button" onclick="askSample('ما الأصناف الناقصة اليوم؟')">الأصناف الناقصة</button>
+          <button type="button" onclick="askSample('توقع النواقص')">توقع النواقص</button>
+          <button type="button" onclick="askSample('مقارنة الفروع')">مقارنة الفروع</button>
+          <button type="button" onclick="askSample('إيه أعراض السكري؟')">سؤال تثقيفي عن السكري</button>
+        </div>
+        <div id="medicalChat" class="medical-chat" role="log" aria-live="polite"></div>
+        <form id="askForm">
+          <div class="ask-row">
+            <input id="question" required maxlength="500" placeholder="اسأل عن توافر دواء، بديل، نواقص، أرباح، أو معلومة طبية عامة…">
+            <button class="primary" type="submit"><i data-icon="send"></i><span>إرسال</span></button>
+          </div>
+        </form>
+        <div id="answer" role="status"></div>
+        <div class="audit-heading">
+          <h3>سجل المراجعات الآلية</h3>
+          <small>على مستوى جميع الأفرع</small>
+        </div>
+        <div id="auditLog"></div>
+      </section>
+
+      <footer>صيدليات العزبي · نظام إدارة صيدلية محلي متكامل · تُراجع الأرصدة تلقائيًا كل ١٥ دقيقة أثناء تشغيل الخادم.</footer>
+    </main>
+  </div>
+</div>
+
+<!-- TOAST STACK -->
+<div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+<div id="message" class="sr-only" role="status"></div>
+
+<!-- FORM MODAL -->
+<dialog id="modal">
+  <form id="form">
+    <div class="dialog-head">
+      <h2 id="modalTitle"></h2>
+      <button class="close" type="button" onclick="modal.close()" aria-label="إغلاق">×</button>
+    </div>
+    <div id="fields"></div>
+    <div class="dialog-actions">
+      <button class="secondary" type="button" onclick="modal.close()">إلغاء</button>
+      <button class="primary" type="submit">حفظ</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- CONFIRM MODAL -->
+<dialog id="confirmModal" class="confirm-dialog">
+  <div class="dialog-head">
+    <h2 id="confirmTitle">تأكيد العملية</h2>
+    <button class="close" type="button" onclick="resolveConfirm(false)" aria-label="إغلاق">×</button>
+  </div>
+  <p id="confirmText" class="confirm-text"></p>
+  <div class="dialog-actions">
+    <button class="secondary" type="button" onclick="resolveConfirm(false)">إلغاء</button>
+    <button class="primary" id="confirmOkBtn" type="button" onclick="resolveConfirm(true)">تأكيد</button>
+  </div>
+</dialog>
+
+<!-- BATCHES MODAL -->
+<dialog id="batchModal">
+  <div class="dialog-head">
+    <h2 id="batchTitle"></h2>
+    <button class="close" type="button" onclick="el('batchModal').close()" aria-label="إغلاق">×</button>
+  </div>
+  <div id="batchActions" class="batch-modal-actions"></div>
+  <div id="batchList"></div>
+</dialog>
+
+<!-- CAMERA MODAL -->
+<dialog id="cameraDialog">
+  <div class="dialog-head">
+    <h2>ماسح الباركود بالكاميرا</h2>
+    <button type="button" class="close" onclick="closeCamera()" aria-label="إغلاق">×</button>
+  </div>
+  <video id="cameraVideo" autoplay muted playsinline></video>
+  <p id="cameraStatus" role="status"></p>
+  <div class="dialog-actions">
+    <button id="useCount" class="primary" type="button" hidden onclick="useCameraCount()">استخدام العدد</button>
+    <button class="secondary" type="button" onclick="closeCamera()">إغلاق</button>
+  </div>
+</dialog>
+
+<!-- COMMAND PALETTE (Ctrl+K) -->
+<dialog id="paletteModal" class="palette-dialog">
+  <div class="palette-search">
+    <i data-icon="search"></i>
+    <input id="paletteInput" placeholder="ابحث عن صفحة، صنف، أو إجراء سريع…" autocomplete="off">
+    <kbd>Esc</kbd>
+  </div>
+  <div id="paletteResults" class="palette-results"></div>
+</dialog>
+
+<!-- CUSTOMER FACING DISPLAY -->
+<dialog id="customerDisplayModal" class="cfd-dialog">
+  <div class="cfd-shell">
+    <button class="close cfd-close" type="button" onclick="el('customerDisplayModal').close()" aria-label="إغلاق">×</button>
+    <div class="cfd-brand">
+      <img src="./elezaby-logo.png" alt="El Ezaby Pharmacy">
+      <div><strong>صيدليات العزبي</strong><small id="cfdBranch">شاشة العميل</small></div>
+    </div>
+    <div id="cfdBody" class="cfd-body"></div>
+  </div>
+</dialog>
+
+<!-- RX DOSAGE LABEL MODAL -->
+<dialog id="rxLabelModal" class="rx-dialog">
+  <div class="dialog-head">
+    <h2>ملصق الجرعات وإرشادات المريض</h2>
+    <button class="close" type="button" onclick="el('rxLabelModal').close()" aria-label="إغلاق">×</button>
+  </div>
+  <div class="rx-form">
+    <div class="field-row-2">
+      <label>اسم المريض<input id="rxPatient" placeholder="مثال: أحمد محمود" oninput="updateRxPreview()"></label>
+      <label>الدواء<select id="rxProduct" onchange="updateRxPreview()"></select></label>
+    </div>
+    <div class="field-row-2">
+      <label>الجرعة والتكرار<input id="rxDose" value="قرص واحد كل ٨ ساعات" oninput="updateRxPreview()"></label>
+      <label>التعليمات<input id="rxTiming" value="بعد الأكل — لمدة ٥ أيام" oninput="updateRxPreview()"></label>
+    </div>
+    <label>تحذير / ملاحظة الصيدلي<input id="rxWarning" value="يُحفظ في مكان بارد وجاف بعيدًا عن متناول الأطفال" oninput="updateRxPreview()"></label>
+  </div>
+  <div id="rxLabelPreview" class="rx-sticker"></div>
+  <div class="dialog-actions">
+    <button class="secondary" type="button" onclick="el('rxLabelModal').close()">إغلاق</button>
+    <button class="primary" type="button" onclick="printRxLabel()">طباعة الملصق</button>
+  </div>
+</dialog>
+
+<dialog id="calculatorModal" class="calculator-modal" aria-labelledby="calculatorTitle">
+  <div class="dialog-head calc-head"><div><div class="kicker">أدوات نقطة البيع</div><h2 id="calculatorTitle">الآلة الحاسبة</h2></div><button type="button" class="secondary" onclick="document.getElementById('calculatorModal').close()">إغلاق</button></div>
+  <nav class="calc-tabs" aria-label="أوضاع الحاسبة">
+    <button type="button" data-calc-panel="standard">عادية</button>
+    <button type="button" data-calc-panel="scientific">علمية</button>
+    <button type="button" data-calc-panel="expression">تعبير</button>
+    <button type="button" data-calc-panel="finance">مالية</button>
+    <button type="button" data-calc-panel="history">السجل</button>
+  </nav>
+  <div class="calc-screen" dir="ltr">
+    <div class="calc-indicators"><span id="calculatorMemory"></span><span id="calculatorExpression"></span></div>
+    <output id="calculatorDisplay" class="calculator-display" aria-live="polite">0</output>
+  </div>
+  <div id="calculatorStandard">
+    <div id="calculatorMemoryKeys" class="calc-memory" dir="ltr"></div>
+    <div id="calculatorScientific" hidden>
+      <button id="calculatorAngle" type="button" class="calc-angle"><span>وحدة الزاوية</span> <b id="calculatorAngleValue"></b></button>
+      <div id="calculatorScientificKeys" class="calculator-keys calc-science" dir="ltr"></div>
+    </div>
+    <button id="calculatorPercent" type="button" class="calc-percent">%</button>
+    <div id="calculatorKeys" class="calculator-keys" dir="ltr"></div>
+  </div>
+  <section id="calculatorHistory" hidden>
+    <div class="calc-section-head"><h3>سجل الحسابات</h3><button id="calculatorClearHistory" type="button" class="secondary">مسح السجل</button></div>
+    <div id="calculatorHistoryList" class="calc-history-list"></div>
+  </section>
+  <section id="calculatorExpressionPanel" hidden>
+    <form id="calculatorExpressionForm" class="calc-finance">
+      <label>التعبير الحسابي<input id="calcExpressionInput" dir="ltr" maxlength="300" placeholder="(200 * 0.95) + sqrt(81)" required></label>
+      <button id="calcExpressionAngle" type="button" class="calc-angle"><span>وحدة الزاوية</span><b class="calc-angle-value">DEG</b></button>
+      <small dir="ltr">sin, cos, tan, asin, acos, atan, sqrt, abs, ln, log, exp, pi, e, !, %, ^</small>
+      <button class="primary" type="submit">احسب</button>
+      <output id="calcExpressionResult" class="calc-finance-result" aria-live="polite">—</output>
+    </form>
+  </section>
+  <section id="calculatorFinance" hidden>
+    <form id="calculatorFinanceForm" class="calc-finance">
+      <label>نوع العملية<select id="calcFinanceMode"><option value="discount">خصم مئوي</option><option value="tax">إضافة ضريبة</option><option value="markup">زيادة على التكلفة</option><option value="margin">سعر حسب هامش الربح</option></select></label>
+      <label>المبلغ الأساسي<input id="calcFinanceAmount" type="number" min="0" step="any" required></label>
+      <label>النسبة (%)<input id="calcFinanceRate" type="number" min="0" step="any" required></label>
+      <button class="primary" type="submit">احسب</button>
+      <output id="calcFinanceResult" class="calc-finance-result" aria-live="polite">—</output>
+    </form>
+  </section>
+  <p class="calc-help">استخدم لوحة المفاتيح للعمليات والأرقام، واضغط Enter للنتيجة.</p>
+</dialog>
+
+<script src="./sql-wasm.js"></script>
+<script src="./demo-runtime.js"></script>
+<script src="./calculator.js"></script>
+<script src="./dashboard.js"></script>
+<script src="./translations.js"></script>
+<script src="./auth-ui.js"></script>
+</body>
 </html>
+
+
